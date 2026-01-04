@@ -1,0 +1,93 @@
+#include <stdio.h>
+#include <string.h>
+
+#define MAX_GUESTS 50
+
+struct Event {
+    char name[50];
+    char date[20];
+    char place[50];
+};
+
+struct Guest {
+    char name[50];
+    char email[50];
+};
+
+void showMenu() {
+    printf("\n--- EVENT PLANNING SYSTEM ---\n");
+    printf("1. Create event\n");
+    printf("2. Add guest\n");
+    printf("3. Show invitations\n");
+    printf("4. Exit\n");
+    printf("Choose option: ");
+}
+
+int main() {
+    struct Event event;
+    struct Guest guests[MAX_GUESTS];
+    int guestCount = 0;
+    int choice;
+    int eventCreated = 0;
+
+    do {
+        showMenu();
+        scanf("%d", &choice);
+        getchar();
+
+        switch (choice) {
+            case 1:
+                printf("Enter event name: ");
+                fgets(event.name, 50, stdin);
+                printf("Enter event date: ");
+                fgets(event.date, 20, stdin);
+                printf("Enter event place: ");
+                fgets(event.place, 50, stdin);
+                eventCreated = 1;
+                printf("Event created successfully.\n");
+                break;
+
+            case 2:
+                if (!eventCreated) {
+                    printf("Create event first.\n");
+                    break;
+                }
+                if (guestCount >= MAX_GUESTS) {
+                    printf("Guest list is full.\n");
+                    break;
+                }
+                printf("Enter guest name: ");
+                fgets(guests[guestCount].name, 50, stdin);
+                printf("Enter guest email: ");
+                fgets(guests[guestCount].email, 50, stdin);
+                guestCount++;
+                printf("Guest added.\n");
+                break;
+
+            case 3:
+                if (!eventCreated || guestCount == 0) {
+                    printf("No event or guests available.\n");
+                    break;
+                }
+                for (int i = 0; i < guestCount; i++) {
+                    printf("\n--- Invitation ---\n");
+                    printf("Dear %s", guests[i].name);
+                    printf("You are invited to: %s", event.name);
+                    printf("Date: %s", event.date);
+                    printf("Place: %s", event.place);
+                    printf("------------------\n");
+                }
+                break;
+
+            case 4:
+                printf("Program terminated.\n");
+                break;
+
+            default:
+                printf("Invalid choice.\n");
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
